@@ -1,0 +1,443 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-28",
+  "notes": "Append-only historical registry of known Windows AI chat/log paths. Strict file_filter and exclude_dirs ensure only chat transcripts, session logs, and SQLite databases are backed up.",
+  "systems": [
+    {
+      "folder_name": "Antigravity_Desktop",
+      "name": "Antigravity Desktop",
+      "app_name": "Google Antigravity Desktop",
+      "type": "Agentic desktop app",
+      "description": "Stores conversation transcripts (transcript.jsonl and transcript_full.jsonl) and Markdown artifacts under brain.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.gemini\\antigravity\\brain",
+          "sub_dir": "brain",
+          "file_filter": ["transcript.jsonl", "transcript_full.jsonl", "*.md"],
+          "exclude_dirs": ["tempmediaStorage"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Antigravity",
+          "sub_dir": "appdata_antigravity",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "OpenCode",
+      "name": "OpenCode",
+      "app_name": "OpenCode (CLI + VS Code extensions sst-dev.opencode / cadogy.opencode-sidecar)",
+      "type": "CLI / IDE extension",
+      "description": "Stores the SQLite session database (opencode.db, -wal, -shm) containing full chat sessions.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.local\\share\\opencode",
+          "sub_dir": "local_share_opencode",
+          "file_filter": ["opencode.db", "opencode.db-wal", "opencode.db-shm"],
+          "exclude_dirs": ["snapshot", "log", "storage", "bin", "tool-output"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Qwen_Code",
+      "name": "Qwen Code",
+      "app_name": "Qwen Code (qwenlm.qwen-code-vscode-ide-companion)",
+      "type": "IDE extension / CLI",
+      "description": "Stores JSON/JSONL chat sessions and projects under .qwen, plus conversations in VS Code globalStorage.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.qwen\\sessions",
+          "sub_dir": "qwen_home\\sessions",
+          "file_filter": ["*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.qwen\\projects",
+          "sub_dir": "qwen_home\\projects",
+          "file_filter": ["*.jsonl", "*.json", "*.md"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.qwen\\debug",
+          "sub_dir": "qwen_home\\debug",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.qwen\\file-history",
+          "sub_dir": "qwen_home\\file-history",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\qwenlm.qwen-code-vscode-ide-companion\\conversations",
+          "sub_dir": "vscode_globalStorage\\conversations",
+          "file_filter": ["*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Amazon_Q",
+      "name": "Amazon Q",
+      "app_name": "Amazon Q (amazonwebservices.amazon-q-vscode)",
+      "type": "IDE extension",
+      "description": "Stores chat history (.aws\\amazonq\\history) and local extension JSON/SQLite data in VS Code globalStorage.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.aws\\amazonq\\history",
+          "sub_dir": "aws_amazonq\\history",
+          "file_filter": ["*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\amazonwebservices.amazon-q-vscode",
+          "sub_dir": "vscode_globalStorage",
+          "file_filter": ["*.json", "*.jsonl", "*.db", "*.sqlite"],
+          "exclude_dirs": ["logs"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Gemini_Code_Assist",
+      "name": "Gemini Code Assist",
+      "app_name": "Gemini Code Assist (google.geminicodeassist)",
+      "type": "IDE extension",
+      "description": "Stores local extension JSON/SQLite files in VS Code globalStorage (chat_checkpoint_files excluded; primary chat history is stored inside VSCode_SQLite state.vscdb).",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\google.geminicodeassist",
+          "sub_dir": "vscode_globalStorage",
+          "file_filter": ["*.json", "*.jsonl", "*.db", "*.sqlite"],
+          "exclude_dirs": ["chat_checkpoint_files"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Gemini_CLI",
+      "name": "Gemini CLI",
+      "app_name": "Gemini CLI (google.gemini-cli-vscode-ide-companion)",
+      "type": "Agentic CLI",
+      "description": "Stores Gemini CLI chat sessions under .gemini\\tmp\\*\\chats (session-*.json/jsonl), project map (projects.json), and logs under .gemini\\logs (.gemini\\history holds git shadow checkpoints).",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.gemini\\tmp",
+          "sub_dir": "gemini_home\\tmp",
+          "file_filter": ["session-*.json", "session-*.jsonl", "logs.json"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.gemini",
+          "sub_dir": "gemini_home",
+          "file_filter": ["projects.json"],
+          "exclude_dirs": ["antigravity", "history", "tmp", "logs", "bin", "config"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.gemini\\history",
+          "sub_dir": "gemini_home\\history",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.gemini\\logs",
+          "sub_dir": "gemini_home\\logs",
+          "file_filter": ["*.json", "*.jsonl", "*.log"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Claude_Code",
+      "name": "Claude Code / Desktop",
+      "app_name": "Claude Code",
+      "type": "CLI / Desktop app",
+      "description": "Stores local JSON/JSONL sessions under .claude\\sessions.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.claude\\sessions",
+          "sub_dir": "claude_home\\sessions",
+          "file_filter": ["*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%USERPROFILE%\\.claude\\backups",
+          "sub_dir": "claude_home\\backups",
+          "file_filter": ["*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Claude",
+          "sub_dir": "appdata_claude",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "GitHub_Copilot",
+      "name": "GitHub Copilot",
+      "app_name": "GitHub Copilot",
+      "type": "IDE extension / CLI",
+      "description": "Stores local session logs under .copilot\\logs.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.copilot\\logs",
+          "sub_dir": "copilot_home\\logs",
+          "file_filter": ["*.log", "*.json", "*.jsonl"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\github.copilot-chat",
+          "sub_dir": "vscode_globalStorage",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "VSCode_SQLite",
+      "name": "VS Code SQLite",
+      "app_name": "VS Code Extension State Databases (state.vscdb)",
+      "type": "IDE SQLite storage",
+      "description": "Stores VS Code globalStorage and workspaceStorage SQLite databases (state.vscdb) containing extension chat histories (e.g., Gemini Code Assist) and workspace.json metadata. Synced only when Code.exe is closed.",
+      "backup_enabled": true,
+      "require_process_closed": "Code",
+      "mappings": [
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage",
+          "sub_dir": "globalStorage",
+          "file_filter": ["state.vscdb", "state.vscdb-wal", "state.vscdb-shm"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Code\\User\\workspaceStorage",
+          "sub_dir": "workspaceStorage",
+          "file_filter": ["state.vscdb", "state.vscdb-wal", "state.vscdb-shm", "workspace.json"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Cursor",
+      "name": "Cursor",
+      "app_name": "Cursor AI IDE",
+      "type": "AI IDE",
+      "description": "Local Cursor IDE configuration and workspace storage.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.cursor",
+          "sub_dir": "cursor_home",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Cursor",
+          "sub_dir": "appdata_cursor",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Windsurf",
+      "name": "Windsurf",
+      "app_name": "Windsurf AI IDE",
+      "type": "AI IDE",
+      "description": "Local Windsurf IDE configuration and workspace storage.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.codeium\\windsurf",
+          "sub_dir": "windsurf_home",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Windsurf",
+          "sub_dir": "appdata_windsurf",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Continue",
+      "name": "Continue",
+      "app_name": "Continue IDE Extension",
+      "type": "IDE extension",
+      "description": "Local Continue extension sessions and configuration.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.continue",
+          "sub_dir": "continue_home",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Cline_Roo_Code",
+      "name": "Cline / Roo Code",
+      "app_name": "Cline / Roo Code",
+      "type": "IDE extension",
+      "description": "Local Cline and Roo Code extension storage in VS Code globalStorage.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\saoudrizwan.claude-dev",
+          "sub_dir": "vscode_globalStorage\\cline",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%APPDATA%\\Code\\User\\globalStorage\\rooveterinaryinc.roo-cline",
+          "sub_dir": "vscode_globalStorage\\roo-cline",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Ollama",
+      "name": "Ollama",
+      "app_name": "Ollama Local Runtime",
+      "type": "Local LLM runtime",
+      "description": "Local Ollama runtime directory (models excluded from chat backup).",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.ollama",
+          "sub_dir": "ollama_home",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%LOCALAPPDATA%\\Ollama",
+          "sub_dir": "localappdata_ollama",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Perplexity_CLI",
+      "name": "Perplexity CLI / Computer",
+      "app_name": "Perplexity Computer / CLI",
+      "type": "Agentic CLI",
+      "description": "Stores local JSONL session transcripts (ordinary sessions), analytics.db, settings, and diagnostic logs under .perplexity. Full Markdown export is available via: perplexity computer session export last -o <file.md>.",
+      "backup_enabled": true,
+      "mappings": [
+        {
+          "source": "%USERPROFILE%\\.perplexity",
+          "sub_dir": "perplexity_home",
+          "file_filter": ["*.jsonl", "*.json", "config.toml"],
+          "exclude_dirs": ["binaries", "connector-certs", "browser", "cache"],
+          "inspect_only": false,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%LOCALAPPDATA%\\perplexity\\cli",
+          "sub_dir": "localappdata_cli",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "folder_name": "Perplexity_Desktop",
+      "name": "Perplexity Desktop & Comet",
+      "app_name": "Perplexity Desktop & Comet Browser",
+      "type": "Desktop app / AI browser",
+      "description": "Perplexity Desktop threads are cloud-hosted (%APPDATA%\\Perplexity AI holds Electron cache/logs); Comet browser stores navigation History SQLite and IndexedDB/LevelDB caches.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "%APPDATA%\\Perplexity AI",
+          "sub_dir": "appdata_perplexity_ai",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%LOCALAPPDATA%\\Perplexity\\Comet\\User Data\\Default",
+          "sub_dir": "comet_default_profile",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        },
+        {
+          "source": "%LOCALAPPDATA%\\Comet\\User Data\\Default",
+          "sub_dir": "comet_legacy_profile",
+          "inspect_only": true,
+          "era": "legacy",
+          "added_at": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}

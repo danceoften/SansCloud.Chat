@@ -1,0 +1,22 @@
+{
+  "notes": "Optional machine-specific extra paths. Copy this file to local_paths.json (gitignored) if you store AI logs in non-standard folders (e.g., on a secondary drive).",
+  "extra_systems": [
+    {
+      "folder_name": "Custom_Example",
+      "name": "Custom Example",
+      "app_name": "Custom AI Tool Example",
+      "type": "Custom",
+      "description": "Example custom mapping on a secondary drive.",
+      "backup_enabled": false,
+      "mappings": [
+        {
+          "source": "D:\\Users\\YOUR_USERNAME\\AppData\\Roaming\\ExampleAI",
+          "sub_dir": "example_ai",
+          "inspect_only": true,
+          "era": "current",
+          "added_at": "2026-12-28"
+        }
+      ]
+    }
+  ]
+}
