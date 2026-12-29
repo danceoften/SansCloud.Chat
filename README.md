@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="SansCloud.svg" alt="SansCloud.Chat — Your Chat. Your Brain." width="640" />
+</p>
+
 # SansCloud.Chat (formerly RiepiloghiAI)
 
 A Windows utility project under the **SansCloud** suite for discovering, incrementally backing up, and browsing local **AI chats** (conversations, transcripts, and chat SQLite databases) from AI coding assistants and agentic desktop apps.
@@ -27,7 +31,7 @@ A Windows utility project under the **SansCloud** suite for discovering, increme
 - **Deep (`-DeepBackup`):** Bypasses `file_filter` and `exclude_dirs` to archive all files in mapped directories for deep analysis of new or evolving AI tools.
 
 ## Live Chat Tail Monitoring
-To watch an active chat transcript update in real time in PowerShell, use the **Tail** button (or right-click `Copy Tail Command (Live)`) in `RiepiloghiAI.Gui`, which resolves the selected backup item back to its live source path and copies:
+To watch an active chat transcript update in real time in PowerShell, use the **Tail** button (or right-click `Copy Tail Command (Live)`) in `SansCloud.Chat.Gui`, which resolves the selected backup item back to its live source path and copies:
 ```powershell
 Get-Content -Path "<live_source_path>" -Wait -Tail 20
 ```
