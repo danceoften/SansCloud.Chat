@@ -1,4 +1,4 @@
-# ROADMAP — RiepiloghiAI
+# ROADMAP — SansCloud.Chat
 
 Tracking active requests, open bugs, and future proposals (completed items are archived in `CHANGELOG.md`).
 
