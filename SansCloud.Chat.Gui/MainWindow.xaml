@@ -1,7 +1,8 @@
 <Window x:Class="SansCloud.Chat.Gui.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="SansCloud.Chat — Discovery, Backup &amp; Transcript Viewer"
+        Title="SansCloud.Chat — Your Chat. Your Brain."
+        Icon="SansCloud.ico"
         Height="760" Width="1280" MinHeight="560" MinWidth="960"
         WindowStartupLocation="CenterScreen">
     <Grid Margin="10">

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="18" x2="610" y2="310" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111C32"/>
+      <stop offset="1" stop-color="#080E1A"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="75" y1="90" x2="275" y2="245" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#71D7FF"/>
+      <stop offset="1" stop-color="#538BFF"/>
+    </linearGradient>
+    <filter id="glow" x="30" y="25" width="290" height="270" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="22"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="320" rx="24" fill="url(#bg)"/>
+  <circle cx="168" cy="158" r="91" fill="#267CFF" fill-opacity=".17" filter="url(#glow)"/>
+
+  <!-- Subtle background details -->
+  <path d="M0 270H640" stroke="#FFFFFF" stroke-opacity=".05"/>
+  <circle cx="574" cy="54" r="2" fill="#71D7FF" fill-opacity=".7"/>
+  <circle cx="600" cy="78" r="1.5" fill="#FFFFFF" fill-opacity=".35"/>
+  <circle cx="46" cy="66" r="1.5" fill="#FFFFFF" fill-opacity=".3"/>
+
+  <!-- Cloud, crossed out -->
+  <path d="M84 143c-17 0-30-12-30-28 0-15 12-27 28-28 6-22 25-37 49-37 26 0 47 19 50 44 17 1 30 14 30 31 0 18-14 32-33 32H84Z"
+        stroke="#B8C8E2" stroke-opacity=".78" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m67 177 153-133" stroke="#FF7185" stroke-width="9" stroke-linecap="round"/>
+  <path d="m67 177 153-133" stroke="#FFB2BC" stroke-opacity=".35" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Option B: Dual chat bubbles -> Arrow -> Brain Jar -->
+  <rect x="58" y="196" width="42" height="28" rx="8" fill="#101B2E" stroke="#538BFF" stroke-width="2.5"/>
+  <rect x="78" y="214" width="44" height="30" rx="8" fill="#152744" stroke="url(#blue)" stroke-width="3"/>
+  <circle cx="91" cy="229" r="2.2" fill="#71D7FF"/>
+  <circle cx="100" cy="229" r="2.2" fill="#71D7FF"/>
+  <circle cx="109" cy="229" r="2.2" fill="#71D7FF"/>
+
+  <path d="M134 226h42" stroke="url(#blue)" stroke-width="4" stroke-linecap="round"/>
+  <path d="m168 218 10 8-10 8" stroke="#71D7FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="153" cy="226" r="3" fill="#B8F1FF"/>
+
+  <!-- Local Brain Jar -->
+  <rect x="206" y="192" width="34" height="8" rx="3" fill="#1B3254" stroke="#71D7FF" stroke-width="2.5"/>
+  <path d="M202 200h42l6 10v32a10 10 0 0 1-10 10h-34a10 10 0 0 1-10-10v-32l6-10Z"
+        fill="#152744" stroke="url(#blue)" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Neural nodes inside jar -->
+  <path d="M212 222l11-6 11 8-10 14-12-4z" stroke="#70E1B5" stroke-width="1.8" stroke-opacity=".85" fill="none"/>
+  <circle cx="212" cy="222" r="2.8" fill="#70E1B5"/>
+  <circle cx="223" cy="216" r="2.8" fill="#71D7FF"/>
+  <circle cx="234" cy="224" r="2.8" fill="#71D7FF"/>
+  <circle cx="224" cy="238" r="2.8" fill="#B8F1FF"/>
+  <circle cx="212" cy="234" r="2.5" fill="#538BFF"/>
+
+  <!-- Wordmark -->
+  <text x="302" y="142" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="42" font-weight="700" letter-spacing="-1.5">
+    <tspan fill="#F4F8FF">Sans</tspan><tspan fill="#71D7FF">Cloud</tspan>
+  </text>
+  <text x="304" y="177" fill="#B4C3D8" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="500" letter-spacing="1.8">
+    YOUR <tspan fill="#71D7FF" font-weight="700" font-size="16" letter-spacing="0.4">Chat</tspan>. YOUR BRAIN.
+  </text>
+
+  <!-- Transfer badge -->
+  <rect x="302" y="205" width="246" height="34" rx="17" fill="#14233B" stroke="#365373"/>
+  <circle cx="320" cy="222" r="4" fill="#70E1B5"/>
+  <text x="333" y="227" fill="#D5E4F5" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" letter-spacing="1.1">
+    DISCOVER  →  BACKUP  →  READ
+  </text>
+</svg>
