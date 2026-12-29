@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="SansCloud.svg" alt="SansCloud.Chat — Your Chat. Your Brain." width="640" />
+  <img src="SansCloud.Chat.svg" alt="SansCloud.Chat — Your Chat. Your Brain." width="640" />
 </p>
 
 # SansCloud.Chat (formerly RiepiloghiAI)
