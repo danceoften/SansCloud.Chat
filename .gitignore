@@ -1,0 +1,13 @@
+# Machine-specific overrides (never commit personal paths)
+Scripts/local_paths.json
+
+# Generated backups, logs, and discovery outputs
+Data/BackupChat/
+Data/Logs/
+Data/InspectAI/detected_paths.json
+Data/InspectAI/inspect_report.md
+
+# .NET build artifacts
+**/bin/
+**/obj/
+.vs/
