@@ -3,7 +3,7 @@
 ## [2026-12-28]
 
 ### Features
-- Created the `RiepiloghiAI` project in `D:\Root\00Progetti\RiepiloghiAI`.
+- Created the `RiepiloghiAI` project (later renamed `SansCloud.Chat`).
 - Added `ai_chat_log_paths.md` (formerly `percorsi_log_chat_ai.md`) with verified local log and transcript paths.
 - Added `backup_ai_chats.ps1` for incremental `robocopy /E /XJ` backups into `BackupChat\` across 8 AI systems (`Antigravity_Desktop`, `OpenCode`, `Qwen_Code`, `Amazon_Q`, `Gemini_Code_Assist`, `Gemini_CLI`, `Claude_Code`, `GitHub_Copilot`).
 - Added automatic generation of `README.md` and `sync_log.md` inside each `BackupChat\` subfolder.
@@ -33,7 +33,7 @@
 - **[docs]** `Roadmap & brainstorming hygiene`: removed completed items from `ROADMAP.md` (all already archived in `CHANGELOG.md`) and removed the completed folder-reorganization section from `brainstorming.md`.
 - **[feat]** `Copy Tail Command (Live Source)`: added `Tail` button and right-click `Copy Tail Command (Live)` actions on `TreeFolders` and `GridFiles` in `RiepiloghiAI.Gui` resolving `Data\BackupChat\` items back to their live source paths in `Data\InspectAI\detected_paths.json`, and documented the tail command in `README.md`.
 - **[feat]** `Perplexity CLI/Desktop/Comet support`: added `Perplexity_CLI` (`%USERPROFILE%\.perplexity` JSONL/JSON/config + `%LOCALAPPDATA%\perplexity\cli` inspect-only) and `Perplexity_Desktop` (`%APPDATA%\Perplexity AI`, Comet `User Data` current/legacy profiles inspect-only) to `Scripts\known_paths_registry.json`.
-- **[chore]** `Migration & rename to SansCloud.Chat`: migrated project into `D:\Root\Dev\00Apps\00SansCloud\SansCloud.Chat`, renamed `RiepiloghiAI.Gui` -> `SansCloud.Chat.Gui` (`net11.0-windows`), registered in `..\SansCloud.sln`, and verified Release build (`0` warnings, `0` errors) and discovery (`11` systems).
+- **[chore]** `Migration & rename to SansCloud.Chat`: migrated project into the `SansCloud` suite folder (`SansCloud.Chat`), renamed `RiepiloghiAI.Gui` -> `SansCloud.Chat.Gui` (`net11.0-windows`), registered in `..\SansCloud.sln`, and verified Release build (`0` warnings, `0` errors) and discovery (`11` systems).
 - **[fix]** `GUI defect audit & C# 15 (.NET 11) modernization`: raised `TreeView` depth (`4 -> 8`), cleared stale right-pane previews on folder switch, eliminated double `FileInfo` stat in `LoadFilesForFolder`, fixed `TranscriptFormatter.ReadUpToLimit` full-buffer read loop and cached `JsonSerializerOptions`, made file/SQLite preview loading async (`_previewLoadVersion` stale guard), and adopted C# 15 `union FilePreviewResult` + `[with(...)]` collection expression arguments.
 - **[feat]** `Brand icon & banner update`: wired `SansCloud.ico` into `SansCloud.Chat.Gui`, updated window title to `SansCloud.Chat — Your Chat. Your Brain.`, and applied banner **Option B** (dual chat bubbles → Brain Jar, `YOUR Chat. YOUR BRAIN.`, badge `DISCOVER → BACKUP → READ`) in `SansCloud.svg`.
 
