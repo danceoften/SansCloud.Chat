@@ -1,4 +1,4 @@
-# CHANGELOG — RiepiloghiAI
+# CHANGELOG — SansCloud.Chat
 
 ## [2026-12-28]
 
